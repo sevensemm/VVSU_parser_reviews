@@ -7,7 +7,7 @@ def load_reviews_to_db():
     conn = None
     try:
         conn = psycopg2.connect(
-            host="localhost",
+            host="127.0.0.1",
             database="reviews_db",
             user="postgres",
             password="123"
@@ -16,7 +16,7 @@ def load_reviews_to_db():
         
         # Читаем CSV
         df = pd.read_csv('reviews.csv', encoding='utf-8-sig')
-        print(f"📖 Найдено {len(df)} отзывов для загрузки")
+        print(f"Найдено {len(df)} отзывов для загрузки")
         
         added = 0
         skipped = 0
@@ -36,7 +36,7 @@ def load_reviews_to_db():
                         (row['author'],)
                     )
                     author_id = cursor.fetchone()[0]
-                    print(f"  ➕ Добавлен новый автор: {row['author']}")
+                    print(f"Добавлен новый автор: {row['author']}")
                 
                 # Проверяем, есть ли уже такой отзыв
                 cursor.execute("""

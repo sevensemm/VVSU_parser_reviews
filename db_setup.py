@@ -6,7 +6,7 @@ def create_tables():
     conn = None
     try:
         conn = psycopg2.connect(
-            host="localhost",
+            host="127.0.0.1",
             database="reviews_db",
             user="postgres",
             password="123"
